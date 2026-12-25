@@ -2,7 +2,15 @@
 
 ## Status
 
-**Accepted.** Both items are now decided. Item 1 (scene-purpose framing) was accepted by the project owner on 2026-09-24 as design intent, implementation deferred until Concept Board is actually built. Item 2 ("GitHub holds / Replit executes") was already accepted via ADR-0003 and ADR-0013 and is retained here as historical evidence only.
+**Accepted.** Both items are now decided. Item 1 (scene-purpose framing) was accepted by the project owner on 2026-09-24 as design intent and is not implemented. The original wording deferred it until Concept Board was built. That condition was already met: see "Correction, 2026-12-24" below. Item 2 ("GitHub holds / Replit executes") was already accepted via ADR-0003 and ADR-0013 and is retained here as historical evidence only.
+
+## Correction, 2026-12-24
+
+Earlier versions of this ADR said Concept Board had no implementation footprint and that no schema existed to attach the purpose note to. That was wrong when written. The Concept Board page (`artifacts/web/src/pages/concept-board.tsx`) and the `POST /api/storyworlds/:id/capsules/:capsuleId/promote` route were both in the repository by 2026-08-18, before this ADR was first committed.
+
+What the code does at commit `63e84df`: promoting a capsule streams an AI scene draft from the capsule's title, type, role, and epiphany note. The route takes no request body, and neither the route nor the Scene Writer asks for or stores a purpose note.
+
+The 2026-09-24 decision is unchanged. Only its trigger is corrected: "when Concept Board is scoped" will never fire, because that work has shipped. Item 1 stays accepted. On 2026-12-25 the project owner parked it: it is not scheduled, and it comes back if the pilot shows that authors want it.
 
 ## Numbering note
 
@@ -10,9 +18,11 @@ Originally drafted and written to disk as `0007-scene-purpose-framing-from-synop
 
 ## Context
 
-The project owner supplied a ChatGPT thread (`vault-codices-biases-as-constants` GPT, 2026-06-06 exchange) about writing structured book-level synopses for the Magnus Progenitor Saga and Biases as Constants, plus a Notion sync log showing which pages of that property's own Canon Hub the thread's concepts were routed into. Consistent with how ADR-0005 and ADR-0006 treat their own source material, this ADR does not archive or reproduce that thread — the saga's plot content, its naming decisions (`vault-codices-biases-as-constants`), and most of the Notion page list are specific to that other property and have no Telling Forward (TF) equivalent worth adopting.
+The project owner supplied a ChatGPT thread (ChatGPT project "Vault Codices: Biases as Constants", conversation started 2026-04-29, latest supplied exchange 2026-06-06) about writing structured book-level synopses for the Magnus Progenitor Saga and Biases as Constants, plus a Notion sync log showing which pages of that property's own Canon Hub the thread's concepts were routed into. Consistent with how ADR-0005 and ADR-0006 treat their own source material, this ADR does not archive or reproduce that thread — the saga's plot content, its naming decisions (`vault-codices-biases-as-constants`), and most of the Notion page list are specific to that other property and have no Telling Forward (TF) equivalent worth adopting.
 
 **Coverage note:** the two source PDFs and three "Pasted markdown" synopsis files referenced in the source thread were not delivered into this session — only the surrounding meta-conversation (methodology, naming, Notion log) was visible. This ADR is drafted from that meta-conversation alone. If the actual synopsis files surface anything TF-relevant beyond the two items below, it would need a follow-up pass.
+
+**Follow-up, 2026-12-25:** the full source conversation (20 exchanges) was recovered and read. It adds nothing that changes this ADR, and its reader-participation ideas are already logged in ADR-0008. The three synopsis files no longer open in ChatGPT, so they remain unread here.
 
 ## Reaffirmed, not reopened
 
@@ -34,9 +44,9 @@ Per `telling_forward_ui_vision.md`, Concept Board's **Promote to scene** action 
 
 The other three questions (dramatic problem solved, reader takeaway, larger-architecture fit) read as more useful at a *world/steward* level than a per-scene level, and risk turning a lightweight promotion action into a form. They are noted but not part of the minimal proposal.
 
-**Disposition:** Accepted by the project owner on 2026-09-24. This is a design-intent acceptance, not a build authorization — the field(s) are reserved for whenever Concept Board's data model is actually designed. If a `capsules`/scene schema effort starts before that, this ADR is the reference to check against so the three fields aren't retrofitted later.
+**Disposition:** Accepted by the project owner on 2026-09-24. This is a design-intent acceptance, not a build authorization. The three fields are the agreed shape for the existing promote flow. Because capsules are GitHub Issues and there is no `capsules` table (open question 15.12), where the note is stored still has to be decided.
 
-**Status of this item:** accepted design intent; not implemented, no schema exists yet to attach it to.
+**Status of this item:** accepted design intent; not implemented. The promote flow exists and does not yet carry it.
 
 ### 2. "GitHub holds / Replit executes" as historical evidence for ADR-0003
 
@@ -71,23 +81,23 @@ or code change is authorized by this ADR.
 - Does not adopt the saga's own book order, naming, Notion architecture, or three-surface platform split — none of it is TF-relevant.
 - Does not touch the historical four-state submission sketch superseded by the
   six-state model (ADR-0004) or reopen ADR-0005/0006's open items.
-- Does not itself authorize building Concept Board; item 1 is a reserved design note for whenever that work starts, not a standalone build task.
+- Does not itself authorize the build; adding item 1 to the existing promote flow is a separate, unscheduled task.
 
 ## Recommendation
 
 | Item | Recommendation |
 |---|---|
-| 1. Scene-purpose framing at Promote-to-scene | **Accepted 2026-09-24** as design intent; implement the three fields when Concept Board's data model is scoped |
+| 1. Scene-purpose framing at Promote-to-scene | **Accepted 2026-09-24** as design intent; **parked 2026-12-25**. If it is picked up, add the three optional fields to the existing promote flow |
 | 2. "GitHub holds / Replit executes" | **Accepted in ADR-0003 and clarified by ADR-0013; retained here as evidence** |
 
 ## Consequences
 
-- Item 1: the purpose-note fields (why it exists, what it advances, how it hands off) should be designed into the capsule/scene data model's first version rather than retrofitted later. No implementation work is authorized by this acceptance alone — it fires when Concept Board's build is actually scoped.
+- Item 1: the purpose-note fields (why it exists, what it advances, how it hands off) will be a retrofit to the shipped promote route and Scene Writer. No implementation work is authorized by this acceptance alone.
 - Item 2 is already recorded by ADR-0003 and ADR-0013. The remaining
   15.1/15.2/15.6 decisions are operational details and do not reopen the
   source-of-truth boundary.
-- Both items are now decided; this ADR needs no further owner action unless Concept Board's design surfaces a reason to revisit item 1's field shape.
+- Both items are decided. No owner call is outstanding.
 
 ## Next action
 
-None outstanding. Item 1 is accepted as design intent — carry the three-field shape into Concept Board's data model when that work is scoped, referencing this ADR. Item 2 stays closed as historical evidence per ADR-0003/ADR-0013.
+None while item 1 is parked. Revisit it if the pilot shows that authors want help stating a scene's purpose. At that point, decide where the note is stored, keep it optional, and pass it to the scene draft as context. Item 2 stays closed as historical evidence per ADR-0003/ADR-0013.
