@@ -10,7 +10,7 @@ Earlier versions of this ADR said Concept Board had no implementation footprint 
 
 What the code does at commit `63e84df`: promoting a capsule streams an AI scene draft from the capsule's title, type, role, and epiphany note. The route takes no request body, and neither the route nor the Scene Writer asks for or stores a purpose note.
 
-The 2026-09-24 decision is unchanged. Only its trigger is corrected: "when Concept Board is scoped" will never fire, because that work has shipped. Item 1 is accepted, unscheduled, and needs an owner call on when to add it to the existing promote flow.
+The 2026-09-24 decision is unchanged. Only its trigger is corrected: "when Concept Board is scoped" will never fire, because that work has shipped. Item 1 stays accepted. On 2026-12-25 the project owner parked it: it is not scheduled, and it comes back if the pilot shows that authors want it.
 
 ## Numbering note
 
@@ -87,7 +87,7 @@ or code change is authorized by this ADR.
 
 | Item | Recommendation |
 |---|---|
-| 1. Scene-purpose framing at Promote-to-scene | **Accepted 2026-09-24** as design intent; add the three optional fields to the existing promote flow when the owner schedules it |
+| 1. Scene-purpose framing at Promote-to-scene | **Accepted 2026-09-24** as design intent; **parked 2026-12-25**. If it is picked up, add the three optional fields to the existing promote flow |
 | 2. "GitHub holds / Replit executes" | **Accepted in ADR-0003 and clarified by ADR-0013; retained here as evidence** |
 
 ## Consequences
@@ -96,8 +96,8 @@ or code change is authorized by this ADR.
 - Item 2 is already recorded by ADR-0003 and ADR-0013. The remaining
   15.1/15.2/15.6 decisions are operational details and do not reopen the
   source-of-truth boundary.
-- Both items are decided. One owner call remains for item 1: schedule it, or leave it parked.
+- Both items are decided. No owner call is outstanding.
 
 ## Next action
 
-The project owner decides whether to schedule item 1. If scheduled, decide where the note is stored, keep it optional, and pass it to the scene draft as context. Item 2 stays closed as historical evidence per ADR-0003/ADR-0013.
+None while item 1 is parked. Revisit it if the pilot shows that authors want help stating a scene's purpose. At that point, decide where the note is stored, keep it optional, and pass it to the scene draft as context. Item 2 stays closed as historical evidence per ADR-0003/ADR-0013.
