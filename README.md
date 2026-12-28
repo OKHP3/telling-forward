@@ -82,6 +82,14 @@ This is a static client deployment. The API server, authenticated writes, GitHub
 
 The platform code and documentation are separate from any protected fiction, drafts, or storyworld material. No story is open for reuse merely because it appears in a public repository. See [CONTENT-LICENSE.md](CONTENT-LICENSE.md) for the current default.
 
+## Where this fits
+
+Telling Forward is the storytelling platform in a family of related projects. The idea they share is [ReFolDec](https://github.com/OKHP3/refoldec): a rough thought matures into finished work, and finished work opens back up into parts you can use again.
+
+The Concept Board design draws on those two directions. The connection is in the [design documents](docs/design/README.md) today, not in shared code.
+
+The [family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) shows the other projects and what each one owns.
+
 ## Start here
 
 - [Mission](docs/MISSION.md)
