@@ -84,7 +84,7 @@ The platform code and documentation are separate from any protected fiction, dra
 
 ## Where this fits
 
-Telling Forward is the storytelling platform in a family of related projects. The idea they share is [ReFolDec](https://github.com/OKHP3/refoldec): a rough thought matures into finished work, and finished work opens back up into parts you can use again.
+Telling Forward is the storytelling platform in a family of related projects. Its sibling project, [ReFolDec](https://github.com/OKHP3/refoldec), describes how writers turn rough ideas into stories and reuse parts of their own work.
 
 The Concept Board design draws on those two directions. The connection is in the [design documents](docs/design/README.md) today, not in shared code.
 
