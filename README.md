@@ -74,8 +74,8 @@ Capability states in this README are intentionally conservative:
 The canonical Author App (`artifacts/web`) is published through the repository's GitHub Pages Actions workflow:
 
 - **URL:** https://okhp3.github.io/telling-forward/
-- **Deployed revision:** `e4612f79754b2232cb9aee80c0166ceb70db4ea0`
-- **Pages run:** [successful Actions run](https://github.com/OKHP3/telling-forward/actions/runs/32655379391)
+- **Revision verified on 2026-08-24, since replaced:** `e4612f79754b2232cb9aee80c0166ceb70db4ea0`
+- **Pages run for that revision:** [successful Actions run](https://github.com/OKHP3/telling-forward/actions/runs/32655379391)
 - **Verified:** 2026-08-24 — root returned HTTP 200 and the deployed HTML referenced `/telling-forward/` asset paths.
 
 This is a static client deployment. The API server, authenticated writes, GitHub-backed contribution operations, and other service-backed behavior still require a separately hosted API and are not implied by this Pages URL.
