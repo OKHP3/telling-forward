@@ -102,14 +102,16 @@ function GraphContent({ world, paths, worldId }: { world: any; paths: any[]; wor
       if (!alive || !graphRef.current) return;
 
       graphRef.current.innerHTML = svg;
+      // Mermaid 13 marks the drawing as one image, which hides its nodes from
+      // screen readers. The nodes are buttons, so expose the drawing as a group.
+      graphRef.current.querySelector("svg")?.setAttribute("role", "group");
+      // Mermaid 13 puts the commit id in data-id. Earlier versions used a class.
       const graphNodes = graphRef.current.querySelectorAll<SVGElement>(
-        '[class*="plotline_"]',
+        '.commit-bullet[data-id^="plotline_"]',
       );
 
       graphNodes.forEach((node) => {
-        const pathId = Number(
-          node.getAttribute("class")?.match(/plotline_(\d+)/)?.[1],
-        );
+        const pathId = Number(node.dataset.id?.match(/^plotline_(\d+)$/)?.[1]);
         const path = paths.find((candidate) => candidate.id === pathId);
         if (!path || !Number.isSafeInteger(pathId)) return;
 
