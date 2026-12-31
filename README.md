@@ -80,7 +80,7 @@ The canonical Author App (`artifacts/web`) is published through the repository's
 
 This is a static client deployment. The API server, authenticated writes, GitHub-backed contribution operations, and other service-backed behavior still require a separately hosted API and are not implied by this Pages URL.
 
-**Rechecked 2026-12-31:** the front page loads, then reports "We couldn't load the storyworlds at this time." Requests to `/api/storyworlds` and `/api/auth/me` on that host return 404. The [API deployment record](docs/reviews/2026-08-26-api-deployment-record.md) lists the steps that connect a hosted API and publish a new Pages build.
+**Rechecked 2026-12-31:** the front page loads, then reports "We couldn't load the storyworlds at this time." Requests to `/api/storyworlds` and `/api/auth/me` on that host return 404. The [API deployment record](docs/reviews/2026-08-26-api-deployment-record.md) lists the steps for connecting a hosted API. After that, the Pages workflow has to run again to publish a new build. GitHub's latest successful Pages deployment is revision `a3a0385`, from 2026-08-25.
 
 ## Important content boundary
 
