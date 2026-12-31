@@ -130,6 +130,12 @@ async function main() {
     await page.getByTestId("link-read-selected-14").waitFor({ state: "detached" });
     assert.equal(await graph.locator('[data-selected="true"]').count(), 0);
 
+    // A later redraw doesn't bring the cleared selection back.
+    servedPaths = [...servedPaths, path(15, "A path added after the reset", "open", 1)];
+    await page.evaluate(() => window.dispatchEvent(new Event("visibilitychange")));
+    await node(15).waitFor();
+    assert.equal(await graph.locator('[data-selected="true"]').count(), 0);
+
     // A world with no paths still draws its beginning, with nothing to select.
     await page.goto(`${base}/worlds/${emptyWorldId}/graph`);
     await graph.locator("svg").waitFor();
@@ -138,7 +144,8 @@ async function main() {
     assert.deepEqual(pageErrors, []);
     console.log("story graph selection regression passed");
   } catch (error) {
-    await page.screenshot({ path: "test-results/story-graph-failure.png", fullPage: true });
+    // A failed screenshot must not hide the reason the check failed.
+    await page.screenshot({ path: "test-results/story-graph-failure.png", fullPage: true }).catch(() => {});
     throw error;
   } finally {
     await context.tracing.stop({ path: "test-results/story-graph-trace.zip" });

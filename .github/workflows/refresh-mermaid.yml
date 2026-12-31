@@ -66,10 +66,19 @@ jobs:
         run: |
           pnpm --filter @workspace/web exec playwright install --with-deps chromium
           pnpm --filter @workspace/web exec vite --config vite.config.ts --host 0.0.0.0 --port 22333 > "$RUNNER_TEMP/web.log" 2>&1 &
+          ready=false
           for attempt in $(seq 1 30); do
-            curl --fail --silent http://127.0.0.1:22333/sign-in > /dev/null && break
+            if curl --fail --silent http://127.0.0.1:22333/sign-in > /dev/null; then
+              ready=true
+              break
+            fi
             sleep 1
           done
+          if [ "$ready" != true ]; then
+            echo "The web app did not start."
+            cat "$RUNNER_TEMP/web.log"
+            exit 1
+          fi
           pnpm --filter @workspace/web run test:story-graph:browser || { cat "$RUNNER_TEMP/web.log"; exit 1; }
       - name: Upload story graph diagnostics
         if: failure()
