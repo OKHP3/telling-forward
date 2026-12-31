@@ -71,6 +71,13 @@ jobs:
             sleep 1
           done
           pnpm --filter @workspace/web run test:story-graph:browser || { cat "$RUNNER_TEMP/web.log"; exit 1; }
+      - name: Upload story graph diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: story-graph-results
+          if-no-files-found: warn
+          path: artifacts/web/test-results/
       - name: Open a validated refresh pull request
         env:
           GH_TOKEN: ${{ github.token }}

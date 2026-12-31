@@ -61,13 +61,14 @@ async function main() {
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
   const pageErrors = [];
+  let servedPaths = paths;
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   // Every API call is answered here, so the check needs no server or database.
   await page.route("**/api/**", (route) => {
     const { pathname } = new URL(route.request().url());
     if (pathname === `/api/storyworlds/${worldId}`) return json(route, world(worldId, "Lantern World"));
-    if (pathname === `/api/storyworlds/${worldId}/paths`) return json(route, paths);
+    if (pathname === `/api/storyworlds/${worldId}/paths`) return json(route, servedPaths);
     if (pathname === `/api/storyworlds/${emptyWorldId}`) return json(route, world(emptyWorldId, "Quiet World"));
     if (pathname === `/api/storyworlds/${emptyWorldId}/paths`) return json(route, []);
     if (pathname === "/api/auth/me") return json(route, { error: "Authentication required" }, 401);
@@ -78,6 +79,10 @@ async function main() {
     await page.goto(`${base}/worlds/${worldId}/graph`);
     const graph = page.getByTestId("visual-story-graph");
     await graph.locator("svg").waitFor();
+
+    // Mermaid labels the drawing as one image, which would hide its buttons
+    // from screen readers. The page has to expose it as a group.
+    assert.equal(await graph.locator("svg").getAttribute("role"), "group");
 
     // Every path is a named button in the drawing, exactly once.
     for (const { id, title } of paths) {
@@ -113,8 +118,16 @@ async function main() {
     await page.getByTestId("button-select-path-2").click();
     await expectSelected(2);
 
+    // When a new path arrives the drawing is replaced. The selection stays.
+    servedPaths = [...paths, path(14, "A path added later", "open", 1)];
+    await page.evaluate(() => window.dispatchEvent(new Event("visibilitychange")));
+    await node(14).waitFor();
+    await expectSelected(2);
+    await node(14).click();
+    await expectSelected(14);
+
     await page.getByTestId("button-reset-selection").click();
-    await page.getByTestId("link-read-selected-2").waitFor({ state: "detached" });
+    await page.getByTestId("link-read-selected-14").waitFor({ state: "detached" });
     assert.equal(await graph.locator('[data-selected="true"]').count(), 0);
 
     // A world with no paths still draws its beginning, with nothing to select.
