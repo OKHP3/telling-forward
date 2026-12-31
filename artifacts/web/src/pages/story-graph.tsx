@@ -32,6 +32,19 @@ const escapeLabel = (value: string) =>
 
 const commitIdForPath = (pathId: number) => `plotline_${pathId}`;
 
+const markSelectedNode = (graph: HTMLElement, selectedId: number | null) => {
+  graph.querySelectorAll<SVGElement>("[data-path-id]").forEach((node) => {
+    const isSelected = Number(node.dataset.pathId) === selectedId;
+    node.dataset.selected = String(isSelected);
+    const shapes = node.matches("circle, rect")
+      ? [node]
+      : [...node.querySelectorAll<SVGElement>("circle, rect")];
+    shapes.forEach((shape) => {
+      shape.style.strokeWidth = isSelected ? "4px" : "";
+    });
+  });
+};
+
 export function StoryGraph() {
   const { worldId: rawWorldId } = useParams();
   const worldId = Number(rawWorldId);
@@ -63,6 +76,7 @@ function GraphContent({ world, paths, worldId }: { world: any; paths: any[]; wor
   const alternate = paths.filter((path) => isAlternateState(path.state));
   const selected = paths.find((path) => path.id === selectedId);
   const graphRef = useRef<HTMLDivElement>(null);
+  const selectedIdRef = useRef<number | null>(null);
   const graphDefinition = useMemo(() => {
     const ordered = [...paths].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
     const lines = ["gitGraph", '  commit id: "Beginning" tag: "Shared seed"'];
@@ -133,6 +147,9 @@ function GraphContent({ world, paths, worldId }: { world: any; paths: any[]; wor
           }
         });
       });
+
+      // A redraw replaces the nodes, so mark the current selection again.
+      markSelectedNode(graphRef.current, selectedIdRef.current);
     }).catch(() => {
       if (alive && graphRef.current) graphRef.current.textContent = "The story graph could not be drawn.";
     });
@@ -140,16 +157,8 @@ function GraphContent({ world, paths, worldId }: { world: any; paths: any[]; wor
   }, [graphDefinition, paths, worldId]);
 
   useEffect(() => {
-    graphRef.current?.querySelectorAll<SVGElement>("[data-path-id]").forEach((node) => {
-      const isSelected = Number(node.dataset.pathId) === selectedId;
-      node.dataset.selected = String(isSelected);
-      const shapes = node.matches("circle, rect")
-        ? [node]
-        : [...node.querySelectorAll<SVGElement>("circle, rect")];
-      shapes.forEach((shape) => {
-        shape.style.strokeWidth = isSelected ? "4px" : "";
-      });
-    });
+    selectedIdRef.current = selectedId;
+    if (graphRef.current) markSelectedNode(graphRef.current, selectedId);
   }, [selectedId]);
 
   const retry = () => setSelectedId(null);

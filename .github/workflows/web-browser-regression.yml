@@ -58,11 +58,13 @@ jobs:
         run: |
           mkdir -p artifacts/web/test-results
           pnpm --filter @workspace/web run test:auth-session:browser
+      - name: Run the story graph selection regression
+        run: pnpm --filter @workspace/web run test:story-graph:browser
       - name: Upload browser regression diagnostics
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: auth-session-browser-regression-results
+          name: web-browser-regression-results
           if-no-files-found: warn
           path: |
             artifacts/web/test-results/

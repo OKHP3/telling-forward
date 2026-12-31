@@ -84,6 +84,7 @@ The repository documents this stack (see `replit.md`):
 - `pnpm run typecheck` — full typecheck across all packages.
 - `pnpm run build` — typecheck + build all packages.
 - `pnpm run test:auth-session:browser` — browser-level contributor account-switch and cache-isolation regression. Run `pnpm --filter @workspace/web exec playwright install chromium` once when the local Playwright browser is missing.
+- `pnpm run test:story-graph:browser`: browser check that every path in the Mermaid story graph is a button, and that mouse, Enter and Space select one. Needs the web app running, on port 22333 unless `STORY_GRAPH_REGRESSION_BASE_URL` says otherwise. The daily Mermaid refresh runs it before opening a pull request.
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec.
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only).
 - `pnpm --filter @workspace/api-server run dev` — run the API server locally.
