@@ -6,7 +6,9 @@ Telling Forward is a voice-first, agent-assisted collaborative storytelling plat
 
 The larger idea is **open-canon collaborative fiction**: an originating author can open a storyworld, other people can extend it through distinct paths, and readers can follow the resulting narrative lineage without confusing a community branch with the author's canon.
 
-**[Explore the live prototype](https://okhp3.github.io/telling-forward/)** · **[Read the OverKill Hill project page](https://overkillhill.com/projects/telling-forward/)** · **[View the source](https://github.com/OKHP3/telling-forward)**
+**[Open the app preview](https://okhp3.github.io/telling-forward/)** · **[Read the OverKill Hill project page](https://overkillhill.com/projects/telling-forward/)** · **[View the source](https://github.com/OKHP3/telling-forward)**
+
+The app preview shows the screens only. No public API is connected, so it can't load storyworlds or sign anyone in yet.
 
 ## Why it exists
 
@@ -77,6 +79,8 @@ The canonical Author App (`artifacts/web`) is published through the repository's
 - **Verified:** 2026-08-24 — root returned HTTP 200 and the deployed HTML referenced `/telling-forward/` asset paths.
 
 This is a static client deployment. The API server, authenticated writes, GitHub-backed contribution operations, and other service-backed behavior still require a separately hosted API and are not implied by this Pages URL.
+
+**Rechecked 2026-12-31:** the front page loads, then reports "We couldn't load the storyworlds at this time." Requests to `/api/storyworlds` and `/api/auth/me` on that host return 404. The [API deployment record](docs/reviews/2026-08-26-api-deployment-record.md) lists the steps that connect a hosted API and publish a new Pages build.
 
 ## Important content boundary
 
