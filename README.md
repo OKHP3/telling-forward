@@ -6,7 +6,9 @@ Telling Forward is a voice-first, agent-assisted collaborative storytelling plat
 
 The larger idea is **open-canon collaborative fiction**: an originating author can open a storyworld, other people can extend it through distinct paths, and readers can follow the resulting narrative lineage without confusing a community branch with the author's canon.
 
-**[Explore the live prototype](https://okhp3.github.io/telling-forward/)** · **[Read the OverKill Hill project page](https://overkillhill.com/projects/telling-forward/)** · **[View the source](https://github.com/OKHP3/telling-forward)**
+**[Open the app preview](https://okhp3.github.io/telling-forward/)** · **[Read the OverKill Hill project page](https://overkillhill.com/projects/telling-forward/)** · **[View the source](https://github.com/OKHP3/telling-forward)**
+
+The app preview shows the screens only. No public API is connected, so it can't load storyworlds or sign anyone in yet.
 
 ## Why it exists
 
@@ -72,11 +74,13 @@ Capability states in this README are intentionally conservative:
 The canonical Author App (`artifacts/web`) is published through the repository's GitHub Pages Actions workflow:
 
 - **URL:** https://okhp3.github.io/telling-forward/
-- **Deployed revision:** `e4612f79754b2232cb9aee80c0166ceb70db4ea0`
-- **Pages run:** [successful Actions run](https://github.com/OKHP3/telling-forward/actions/runs/32655379391)
+- **Revision verified on 2026-08-24, since replaced:** `e4612f79754b2232cb9aee80c0166ceb70db4ea0`
+- **Pages run for that revision:** [successful Actions run](https://github.com/OKHP3/telling-forward/actions/runs/32655379391)
 - **Verified:** 2026-08-24 — root returned HTTP 200 and the deployed HTML referenced `/telling-forward/` asset paths.
 
 This is a static client deployment. The API server, authenticated writes, GitHub-backed contribution operations, and other service-backed behavior still require a separately hosted API and are not implied by this Pages URL.
+
+**Rechecked 2026-12-31:** the front page loads, then reports "We couldn't load the storyworlds at this time." Requests to `/api/storyworlds` and `/api/auth/me` on that host return 404. The [API deployment record](docs/reviews/2026-08-26-api-deployment-record.md) lists the steps for connecting a hosted API. After that, the Pages workflow has to run again to publish a new build. GitHub's latest successful Pages deployment is revision `a3a0385`, from 2026-08-25.
 
 ## Important content boundary
 
