@@ -6,6 +6,12 @@ Format: plain dated entries per task or meaningful change, newest first.
 
 ---
 
+## 2027-01-02
+
+### Keep Windows checkouts free of false changes
+
+- Check text files out with LF on every computer, so Windows clones no longer list unchanged files as modified. A test checks the rule. No stored file changes.
+
 ## 2026-08-20
 
 ### Restore portable pnpm validation (Task #74)
