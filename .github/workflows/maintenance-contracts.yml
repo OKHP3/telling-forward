@@ -3,6 +3,7 @@ name: Maintenance contracts
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - '.github/scripts/pending_mermaid_refresh.py'
       - '.github/scripts/tests/**'
       - '.github/workflows/refresh-mermaid.yml'
@@ -10,6 +11,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.gitattributes'
       - '.github/scripts/pending_mermaid_refresh.py'
       - '.github/scripts/tests/**'
       - '.github/workflows/refresh-mermaid.yml'
